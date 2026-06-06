@@ -1,0 +1,73 @@
+:root{
+  --bg-dark-1: linear-gradient(180deg, #2a4067 0%, #200f3f 50%, #040107 100%);
+  --bg-light-1: linear-gradient(180deg, #3e71c9 0%, #7645ca 50%, #8a1beA 100%);
+  --card-bg: rgba(255,255,255,0.04);
+  --accent: #c6b9df;
+  --muted: rgba(255,255,255,0.8);
+  --control-bg: rgba(255,255,255,0.06);
+  --radius: 12px;
+  --max-width: 420px;
+}
+
+.container {
+  min-height: 100vh;
+  padding: 2rem;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  transition: background 300ms ease;
+}
+
+.container-dark { background: var(--bg-dark-1); }
+.container-light { background: var(--bg-light-1); }
+
+.card{
+  width: min(92vw, var(--max-width));
+  padding: 1.6rem;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+  backdrop-filter: blur(6px);
+  text-align: center;
+}
+
+h1{ margin: 0 0 0.25rem 0; font-size: 1.4rem; }
+.lead{ margin: 0 0 1rem 0; color: var(--accent); font-size: 0.95rem }
+
+.inputs{ display: grid; gap: 0.5rem; text-align: left; }
+.inputs label{ font-weight: 600; font-size: 0.85rem; color: var(--accent); }
+.inputs small{ display:block; color: rgba(255,255,255,0.6); margin-bottom: 0.25rem; }
+
+input[type="number"]{
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(198,185,223,0.15);
+  background: var(--control-bg);
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+  transition: box-shadow 120ms ease, transform 120ms ease;
+}
+input[type="number"]:focus{ box-shadow: 0 6px 20px rgba(0,0,0,0.35) inset; transform: translateY(-1px); }
+
+.actions{ display:flex; gap:0.5rem; justify-content: center; margin-top: 0.5rem }
+button{
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  border: none;
+  background: var(--accent);
+  color: #17243a;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+button:hover{ transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+
+.hint{ margin-top:0.8rem; color: rgba(255,255,255,0.6); font-size:0.85rem }
+
+@media (min-width: 640px){
+  .inputs{ gap: 0.75rem }
+  .actions{ justify-content: flex-end }
+}

@@ -1,21 +1,99 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
-  <title>My first code</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Temperature Converter</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body style="margin: 0;">
-  <div
-  style="
-  min-height: 100vh;
-  min-width: 100vw;
-  padding: 2%;
-  background: linear-gradient(rgb(62, 113, 201)0%, rgb(118, 69, 202)50%, rgb(138, 27, 234)100%);
-  color: rgb(219, 203, 229);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;">
-  <h1>Hello World!</h1>
-  <h3 style="font-family: cursive;">This is my first code on GitHub👋</h3>
-</div>
+<body>
+  <main class="container container-dark" id="app">
+    <div class="card">
+      <h1>Temperature Converter</h1>
+      <p class="lead">Convert between Celsius and Fahrenheit</p>
+
+      <form class="inputs" onsubmit="return false;" aria-label="Temperature converter">
+        <label for="celsius">Celsius</label>
+        <input type="number" id="celsius" name="celsius" step="any" placeholder="e.g. 21" inputmode="decimal" aria-describedby="celsius-desc">
+        <small id="celsius-desc">Type a value to convert to Fahrenheit.</small>
+
+        <label for="fahrenheit">Fahrenheit</label>
+        <input type="number" id="fahrenheit" name="fahrenheit" step="any" placeholder="e.g. 70" inputmode="decimal" aria-describedby="fahrenheit-desc">
+        <small id="fahrenheit-desc">Type a value to convert to Celsius.</small>
+
+        <div class="actions">
+          <button type="button" id="theme" aria-pressed="false">Toggle theme</button>
+          <button type="button" id="reset">Reset</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    let isDark = true;
+    let programmaticUpdate = false;
+
+    const app = document.getElementById('app');
+    const celsius = document.getElementById('celsius');
+    const fahrenheit = document.getElementById('fahrenheit');
+    const themeBtn = document.getElementById('theme');
+    const resetBtn = document.getElementById('reset');
+
+    function round(value) {
+      return Math.round(value * 100) / 100;
+    }
+
+    function setValueSafe(input, value) {
+      programmaticUpdate = true;
+      input.value = (value === '' || value == null) ? '' : round(value);
+      programmaticUpdate = false;
+    }
+
+    function convertFromCelsius(value) {
+      const f = (value * 9/5) + 32;
+      setValueSafe(fahrenheit, f);
+    }
+
+    function convertFromFahrenheit(value) {
+      const c = (value - 32) * 5/9;
+      setValueSafe(celsius, c);
+    }
+
+    celsius.addEventListener('input', (e) => {
+      if (programmaticUpdate) return;
+      const v = e.target.value;
+      if (v === '') {
+        setValueSafe(fahrenheit, '');
+        return;
+      }
+      const n = Number(v);
+      if (!Number.isFinite(n)) return;
+      convertFromCelsius(n);
+    });
+
+    fahrenheit.addEventListener('input', (e) => {
+      if (programmaticUpdate) return;
+      const v = e.target.value;
+      if (v === '') {
+        setValueSafe(celsius, '');
+        return;
+      }
+      const n = Number(v);
+      if (!Number.isFinite(n)) return;
+      convertFromFahrenheit(n);
+    });
+
+    themeBtn.addEventListener('click', () => {
+      isDark = !isDark;
+      app.classList.toggle('container-dark', isDark);
+      app.classList.toggle('container-light', !isDark);
+      themeBtn.setAttribute('aria-pressed', String(!isDark));
+    });
+
+    resetBtn.addEventListener('click', () => {
+      celsius.value = '';
+      fahrenheit.value = '';
+    });
+  </script>
 </body>
 </html>
